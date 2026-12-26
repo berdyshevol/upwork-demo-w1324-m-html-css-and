@@ -1,0 +1,7 @@
+# Serve only the page itself
+/*
+!/index.html
+!/style.css
+!/script.js
+!/favicon.svg
+!/vercel.json

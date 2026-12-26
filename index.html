@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relativity Clock</title>
+  <meta name="description" content="The circle is a whole life so far. One year of it gets thinner with age.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Relativity Clock</h1>
+    <p class="credit">Concept and original design by Jacob Reed</p>
+    <p>The circle is a whole life so far. The longer the life, the thinner one year of it becomes.</p>
+  </header>
+
+  <section class="age">
+    <p id="ageText"></p>
+    <input id="age" type="range" min="0" max="876" step="1" aria-label="Age" autocomplete="off">
+    <p class="ends"><span>0</span><span id="oldest">73</span></p>
+  </section>
+
+  <section id="stage">
+    <button id="clock" type="button" aria-label="Pause the clock" aria-pressed="false">
+      <!-- The disc has a radius of 100 and its centre is at 0,0 -->
+      <svg viewBox="-110 -110 220 220" aria-hidden="true">
+        <circle class="disc" r="100"/>
+        <g id="events"></g>
+        <path id="slice"/>
+        <path id="period"/>
+        <g id="hand">
+          <line class="inside" y2="-100"/>
+          <line class="outside" y1="-100" y2="-108"/>
+        </g>
+        <g class="pauseSign"><circle r="15"/><path d="M-4-6V6M4-6V6"/></g>
+      </svg>
+    </button>
+    <p id="caption"></p>
+    <button id="compare" class="link" type="button" hidden></button>
+    <ul id="legend" aria-label="Life events"></ul>
+  </section>
+
+  <section class="choices">
+    <fieldset id="sliceChoice">
+      <legend>Highlighted slice equals one...</legend>
+      <label><input type="radio" name="slice" value="day">day</label>
+      <label><input type="radio" name="slice" value="week">week</label>
+      <label><input type="radio" name="slice" value="month">month</label>
+      <label><input type="radio" name="slice" value="year" checked>year</label>
+    </fieldset>
+    <fieldset id="speedChoice">
+      <legend>One second equals one...</legend>
+      <label><input type="radio" name="speed" value="day">day</label>
+      <label><input type="radio" name="speed" value="week">week</label>
+      <label><input type="radio" name="speed" value="month" checked>month</label>
+      <label><input type="radio" name="speed" value="year">year</label>
+    </fieldset>
+  </section>
+
+  <details>
+    <summary>Personalize</summary>
+    <div class="field">
+      <label for="birth">Your birth date</label>
+      <input id="birth" type="date" min="1900-01-01" autocomplete="off">
+      <p id="birthError" class="error" role="alert"></p>
+    </div>
+    <form id="eventForm" autocomplete="off">
+      <div class="field wide">
+        <label for="eventName">Life event</label>
+        <input id="eventName" maxlength="60" placeholder="School, a job, a city" required>
+      </div>
+      <div class="field">
+        <label for="eventStart">Start</label>
+        <input id="eventStart" type="date" min="1900-01-01" max="2199-12-31" required>
+      </div>
+      <div class="field">
+        <label for="eventEnd">End (optional)</label>
+        <input id="eventEnd" type="date" min="1900-01-01" max="2199-12-31">
+      </div>
+      <button class="link" type="submit">Add event</button>
+      <p id="eventError" class="error" role="alert"></p>
+    </form>
+  </details>
+
+  <details open>
+    <summary>Findings</summary>
+    <p>Different lengths of time can be the same share of a life. Pick one side, then the other.</p>
+    <ul id="findings">
+      <li>
+        <button type="button" data-age="5" data-count="1" data-unit="month">A month at 5</button>
+        <span>equals</span>
+        <button type="button" data-age="60" data-count="1" data-unit="year">A year at 60</button>
+      </li>
+      <li>
+        <button type="button" data-age="10" data-count="1" data-unit="year">A year at 10</button>
+        <span>equals</span>
+        <button type="button" data-age="50" data-count="5" data-unit="year">Five years at 50</button>
+      </li>
+      <li>
+        <button type="button" data-age="8" data-count="2" data-unit="year">Two years at 8</button>
+        <span>equals</span>
+        <button type="button" data-age="40" data-count="10" data-unit="year">Ten years at 40</button>
+      </li>
+    </ul>
+  </details>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

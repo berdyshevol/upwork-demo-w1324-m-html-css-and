@@ -1,29 +1,35 @@
 # Relativity Clock
 
-## Live demo
+A small web version of the Relativity Clock. Concept and original design by Jacob Reed.
 
-https://upwork-demo-w1324-m-html-css-and.vercel.app
+Live: https://upwork-demo-w1324-m-html-css-and.vercel.app
 
+## The idea
 
-An interactive demo of the idea that **a year feels faster as you age**. A 90-year life is drawn as a circle of year segments. A clock hand sweeps it, and each full lap stands for one year *as it feels at your age*. Because the hand's speed is inversely proportional to age, it races at 5 and crawls at 60.
+The circle is a whole life so far. One year is a slice of it: 1/5 of the circle at age 5, 1/60 at age 60. The slice gets thinner with age, which is one way to picture why years seem to speed up.
 
-## What it demonstrates
+## What it does
 
-- **Life circle (SVG, sized to the viewport):** 90 year segments. The years you have lived fill in from 12 o'clock clockwise.
-- **Age control:** an age slider and a birth-date input that stay in sync.
-- **Sweeping hand:** animated with `requestAnimationFrame` at `360° × speed / age` per second. A time-speed toggle (¼×, 1×, 4×) scales it.
-- **Life events:** add a named event at any age to get a colored wedge at that age's position on the circle.
-- **Findings:** a cycler with three hand-written comparisons of felt time, for example "a month at five weighs the same as a year at sixty".
-- **Shareable state:** age, birth date, events and speed are encoded in the URL query string, so reloading the page or opening a copied link restores the same clock. Nothing is stored on a server.
+- **Age:** move the slider, or enter a birth date.
+- **Green slice:** one day, week, month or year as a share of the life so far.
+- **Hand:** each second adds one chosen unit to the age. One lap is the whole life, so the hand slows down as the life grows. Click the disc to pause.
+- **Life events:** a named period becomes a coloured wedge measured from birth. With no end date it is still going.
+- **Findings:** pairs of periods that are the same share of a life, such as a month at 5 and a year at 60.
 
-## Run locally
+Dates and events stay in the page: nothing is stored or sent.
+
+## Files
+
+- `index.html`: the page
+- `style.css`: the look
+- `script.js`: time, drawing (SVG) and controls
+
+Plain HTML, CSS and JavaScript, with no framework, libraries or build step. Open `index.html` in a browser to run it.
+
+## Tests
 
 ```bash
-pnpm install
-pnpm dev            # http://localhost:3000
-pnpm build          # production build
-pnpm exec playwright install --with-deps chromium
-pnpm test           # Playwright acceptance tests (set DEMO_TEST_PORT to change port)
+npm install
+npx playwright install chromium
+npm test
 ```
-
-Stack: Next.js (App Router), TypeScript, Tailwind CSS, Playwright.
